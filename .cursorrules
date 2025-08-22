@@ -1,0 +1,163 @@
+# Cursor Rules
+
+## Instructions
+
+- Record fixes for mistakes or corrections to avoid repetition in the `Lessons` section.
+- Organize thoughts and plan steps before starting a task in the `Scratchpad` section.
+- Clear old tasks if necessary.
+- Use todo markers for progress tracking:
+  - `[X]` Completed tasks
+  - `[ ]` Pending tasks
+- Update Scratchpad after completing subtasks.
+- Reflect and plan after milestones for better task management.
+- Always refer to Scratchpad before planning the next step.
+
+## Lessons
+
+1. Use `npx shadcn@latest add [component]` instead of `npx shadcn-ui@latest add [component]` when installing Shadcn UI components.
+2. In Next.js 14+, page props params must be typed as a Promise. Example:
+   ```typescript
+   type tParams = Promise<{ id: string }>
+   interface PageProps {
+     params: tParams
+   }
+   ```
+   Then await the params in the component:
+   ```typescript
+   export default async function Page(props: PageProps) {
+     const { id } = await props.params
+   }
+   ```
+3. Use `const session = await auth()` instead of `const session = await getServerSession(authOptions)` for Next.js authentication. The new `auth()` function is the recommended way to get the session in Next.js Auth v5.
+4. When importing `useRouter` from 'next/navigation', the component must be marked as a client component using the `'use client'` directive at the top of the file, as this hook only works on the client side.
+
+## Scratchpad
+
+### Guide Buddy - Travel Planning Website Development Plan
+
+#### Phase 1: Project Setup & Foundation
+- [X] Initialize Next.js 15 project with TypeScript
+- [ ] Set up project structure and folder organization
+- [ ] Install and configure Shadcn UI components
+- [X] Set up Tailwind CSS and custom styling
+- [X] Configure ESLint, Prettier, and TypeScript
+- [ ] Set up Git repository and initial commit
+
+#### Phase 2: Database & Backend Setup
+- [ ] Set up PostgreSQL database (local/cloud)
+- [ ] Install and configure Drizzle ORM
+- [ ] Create database schema for:
+  - Users (admin, travelers)
+  - Countries and destinations
+  - Travel guides and itineraries
+  - Bookings and reservations
+  - Reviews and ratings
+  - Media uploads
+- [ ] Set up database migrations
+- [ ] Create seed data for testing
+
+#### Phase 3: Authentication & User Management
+- [ ] Install and configure next-auth@beta
+- [ ] Set up authentication providers (Google, GitHub, email)
+- [ ] Create user registration and login flows
+- [ ] Implement role-based access control (admin/user)
+- [ ] Set up protected routes and middleware
+- [ ] Create user profile management
+
+#### Phase 4: File Upload & Media Management
+- [ ] Set up Uploadthing for file uploads
+- [ ] Configure image optimization and storage
+- [ ] Create media upload components
+- [ ] Implement drag-and-drop functionality
+- [ ] Set up image galleries and carousels
+
+#### Phase 5: Core Features Development
+- [ ] Create country/destination pages
+- [ ] Build travel guide creation system
+- [ ] Implement itinerary planning tools
+- [ ] Create booking and reservation system
+- [ ] Build review and rating system
+- [ ] Implement search and filtering
+
+#### Phase 6: Admin Dashboard
+- [ ] Design admin dashboard layout
+- [ ] Create user management interface
+- [ ] Build content management system
+- [ ] Implement analytics and reporting
+- [ ] Create booking management tools
+- [ ] Set up admin notifications
+
+#### Phase 7: Payment Integration
+- [ ] Set up Stripe integration
+- [ ] Create payment flows for bookings
+- [ ] Implement subscription management
+- [ ] Set up webhook handlers
+- [ ] Create payment history and receipts
+
+#### Phase 8: Email & Communication
+- [ ] Set up Resend for email services
+- [ ] Create email templates
+- [ ] Implement booking confirmations
+- [ ] Set up newsletter functionality
+- [ ] Create notification system
+
+#### Phase 9: Data Visualization & Analytics
+- [ ] Install and configure Recharts
+- [ ] Create analytics dashboards
+- [ ] Build booking statistics
+- [ ] Implement user behavior tracking
+- [ ] Create revenue reports
+
+#### Phase 10: State Management & Performance
+- [ ] Set up Zustand for state management
+- [ ] Implement caching strategies
+- [ ] Optimize images and assets
+- [ ] Set up performance monitoring
+- [ ] Implement lazy loading
+
+#### Phase 11: UI/UX & Design
+- [ ] Design responsive layouts
+- [ ] Create mobile-first components
+- [ ] Implement dark/light mode
+- [ ] Add animations and transitions
+- [ ] Create loading states and skeletons
+
+#### Phase 12: Testing & Quality Assurance
+- [ ] Set up testing framework (Jest/Playwright)
+- [ ] Write unit tests for components
+- [ ] Create integration tests
+- [ ] Perform accessibility testing
+- [ ] Cross-browser compatibility testing
+
+#### Phase 13: Deployment & DevOps
+- [ ] Set up production database
+- [ ] Configure environment variables
+- [ ] Set up CI/CD pipeline
+- [ ] Deploy to Vercel/Netlify
+- [ ] Set up monitoring and logging
+
+#### Phase 14: SEO & Marketing
+- [ ] Implement SEO optimization
+- [ ] Create sitemap and robots.txt
+- [ ] Set up Google Analytics
+- [ ] Implement social media sharing
+- [ ] Create landing pages
+
+#### Phase 15: Final Polish & Launch
+- [ ] Performance optimization
+- [ ] Security audit
+- [ ] User acceptance testing
+- [ ] Bug fixes and refinements
+- [ ] Launch preparation
+
+### Current Focus: Phase 1 - Project Setup
+- [ ] Initialize Next.js 15 project
+- [ ] Set up basic project structure
+- [ ] Install core dependencies
+
+### Notes:
+- Reference Stippl.io for UI/UX inspiration
+- Focus on mobile-first responsive design
+- Implement proper error handling throughout
+- Ensure accessibility compliance
+- Plan for scalability from the start
